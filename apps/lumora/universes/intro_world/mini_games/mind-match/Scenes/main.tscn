@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://ccgba50l4vn4q"]
+
+[ext_resource type="PackedScene" uid="uid://ch6834yv1pfip" path="res://universes/intro_world/mini_games/mind-match/Scenes/mind_memory.tscn" id="2_bo1nx"]
+
+[node name="Main" type="Control" unique_id=1460735628]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="MindMemory" parent="." unique_id=225258305 instance=ExtResource("2_bo1nx")]
+layout_mode = 1

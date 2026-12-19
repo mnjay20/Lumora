@@ -1,0 +1,375 @@
+[gd_scene format=3 uid="uid://vx6h2csdhx1c"]
+
+[ext_resource type="Script" uid="uid://b3c57v0febrtt" path="res://common/scripts/ui/start_screen.gd" id="1_script"]
+[ext_resource type="Texture2D" uid="uid://wl603avpq1r8" path="res://common/assets/ui/start_screen_bg.png" id="2_bg"]
+[ext_resource type="Texture2D" uid="uid://dqciawuhxm4rg" path="res://common/assets/ui/start_screen_components.png" id="3_comp"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_quote"]
+atlas = ExtResource("3_comp")
+region = Rect2(597, 733, 854, 198)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gear"]
+atlas = ExtResource("3_comp")
+region = Rect2(1763, 1774, 189, 184)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_logo"]
+atlas = ExtResource("3_comp")
+region = Rect2(205, 80, 1631, 578)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_start"]
+atlas = ExtResource("3_comp")
+region = Rect2(313, 950, 1421, 413)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_input"]
+content_margin_left = 20.0
+content_margin_top = 10.0
+content_margin_right = 20.0
+content_margin_bottom = 10.0
+bg_color = Color(0.18, 0.25, 0.34, 0.88)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.56, 0.68, 0.8, 0.55)
+corner_radius_top_left = 24
+corner_radius_top_right = 24
+corner_radius_bottom_right = 24
+corner_radius_bottom_left = 24
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_input_focus"]
+content_margin_left = 20.0
+content_margin_top = 10.0
+content_margin_right = 20.0
+content_margin_bottom = 10.0
+bg_color = Color(0.21, 0.29, 0.39, 0.94)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.99, 0.9, 0.54, 0.95)
+corner_radius_top_left = 24
+corner_radius_top_right = 24
+corner_radius_bottom_right = 24
+corner_radius_bottom_left = 24
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_enter"]
+bg_color = Color(0.99, 0.9, 0.54, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 0.97, 0.82, 1)
+corner_radius_top_left = 26
+corner_radius_top_right = 26
+corner_radius_bottom_right = 26
+corner_radius_bottom_left = 26
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_enter_hover"]
+bg_color = Color(1, 0.93, 0.64, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 0.98, 0.88, 1)
+corner_radius_top_left = 26
+corner_radius_top_right = 26
+corner_radius_bottom_right = 26
+corner_radius_bottom_left = 26
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_tab_bar"]
+content_margin_left = 8.0
+content_margin_top = 6.0
+content_margin_right = 8.0
+content_margin_bottom = 6.0
+bg_color = Color(0.14, 0.2, 0.28, 0.88)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.56, 0.68, 0.8, 0.45)
+corner_radius_top_left = 26
+corner_radius_top_right = 26
+corner_radius_bottom_right = 26
+corner_radius_bottom_left = 26
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_tab_inactive"]
+bg_color = Color(0, 0, 0, 0)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_tab_active"]
+bg_color = Color(0.99, 0.9, 0.54, 1)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+
+[node name="StartScreen" type="Control" unique_id=584910797]
+texture_filter = 2
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_script")
+
+[node name="Background" type="TextureRect" parent="." unique_id=1079555061]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_bg")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="QuotePill" type="TextureRect" parent="." unique_id=2020382748]
+layout_mode = 1
+offset_left = 24.0
+offset_top = 24.0
+offset_right = 274.0
+offset_bottom = 82.0
+texture = SubResource("AtlasTexture_quote")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="TopSettingsButton" type="TextureButton" parent="." unique_id=1459669219]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -80.0
+offset_top = 24.0
+offset_right = -24.0
+offset_bottom = 80.0
+grow_horizontal = 0
+mouse_default_cursor_shape = 2
+texture_normal = SubResource("AtlasTexture_gear")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="Logo" type="TextureRect" parent="." unique_id=522732496]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -260.0
+offset_top = 136.0
+offset_right = 260.0
+offset_bottom = 320.0
+grow_horizontal = 2
+texture = SubResource("AtlasTexture_logo")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="StartJourneyButton" type="TextureButton" parent="." unique_id=318546281]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -215.0
+offset_top = -290.0
+offset_right = 215.0
+offset_bottom = -165.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_default_cursor_shape = 2
+texture_normal = SubResource("AtlasTexture_start")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="AuthContainer" type="VBoxContainer" parent="." unique_id=1950001001]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -230.0
+offset_top = -510.0
+offset_right = 230.0
+offset_bottom = -46.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_constants/separation = 14
+alignment = 2
+
+[node name="StatusLabel" type="Label" parent="AuthContainer" unique_id=1950001002]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.78, 0.7, 1)
+theme_override_font_sizes/font_size = 16
+text = "Enter details"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="LoginForm" type="VBoxContainer" parent="AuthContainer" unique_id=1950001003]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="LoginIdentityInput" type="LineEdit" parent="AuthContainer/LoginForm" unique_id=1950001004]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.96, 0.98, 1, 1)
+theme_override_colors/font_placeholder_color = Color(0.75, 0.82, 0.9, 0.75)
+theme_override_font_sizes/font_size = 18
+theme_override_styles/normal = SubResource("StyleBoxFlat_input")
+theme_override_styles/focus = SubResource("StyleBoxFlat_input_focus")
+placeholder_text = "Username or Email"
+
+[node name="LoginPasswordInput" type="LineEdit" parent="AuthContainer/LoginForm" unique_id=1950001005]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.96, 0.98, 1, 1)
+theme_override_colors/font_placeholder_color = Color(0.75, 0.82, 0.9, 0.75)
+theme_override_font_sizes/font_size = 18
+theme_override_styles/normal = SubResource("StyleBoxFlat_input")
+theme_override_styles/focus = SubResource("StyleBoxFlat_input_focus")
+placeholder_text = "Password"
+secret = true
+
+[node name="LoginEnterButton" type="Button" parent="AuthContainer/LoginForm" unique_id=1950001006]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 52)
+layout_mode = 2
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(0.16, 0.23, 0.3, 1)
+theme_override_colors/font_focus_color = Color(0.16, 0.23, 0.3, 1)
+theme_override_colors/font_hover_color = Color(0.12, 0.18, 0.25, 1)
+theme_override_font_sizes/font_size = 20
+theme_override_styles/normal = SubResource("StyleBoxFlat_enter")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_enter")
+theme_override_styles/hover = SubResource("StyleBoxFlat_enter_hover")
+text = "Enter"
+
+[node name="RegisterForm" type="VBoxContainer" parent="AuthContainer" unique_id=1950001007]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="RegisterUsernameInput" type="LineEdit" parent="AuthContainer/RegisterForm" unique_id=1950001008]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 46)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.96, 0.98, 1, 1)
+theme_override_colors/font_placeholder_color = Color(0.75, 0.82, 0.9, 0.75)
+theme_override_font_sizes/font_size = 17
+theme_override_styles/normal = SubResource("StyleBoxFlat_input")
+theme_override_styles/focus = SubResource("StyleBoxFlat_input_focus")
+placeholder_text = "Username"
+
+[node name="RegisterEmailInput" type="LineEdit" parent="AuthContainer/RegisterForm" unique_id=1950001009]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 46)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.96, 0.98, 1, 1)
+theme_override_colors/font_placeholder_color = Color(0.75, 0.82, 0.9, 0.75)
+theme_override_font_sizes/font_size = 17
+theme_override_styles/normal = SubResource("StyleBoxFlat_input")
+theme_override_styles/focus = SubResource("StyleBoxFlat_input_focus")
+placeholder_text = "Email"
+
+[node name="RegisterPasswordInput" type="LineEdit" parent="AuthContainer/RegisterForm" unique_id=1950001010]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 46)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.96, 0.98, 1, 1)
+theme_override_colors/font_placeholder_color = Color(0.75, 0.82, 0.9, 0.75)
+theme_override_font_sizes/font_size = 17
+theme_override_styles/normal = SubResource("StyleBoxFlat_input")
+theme_override_styles/focus = SubResource("StyleBoxFlat_input_focus")
+placeholder_text = "Password"
+secret = true
+
+[node name="RegisterConfirmInput" type="LineEdit" parent="AuthContainer/RegisterForm" unique_id=1950001011]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 46)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.96, 0.98, 1, 1)
+theme_override_colors/font_placeholder_color = Color(0.75, 0.82, 0.9, 0.75)
+theme_override_font_sizes/font_size = 17
+theme_override_styles/normal = SubResource("StyleBoxFlat_input")
+theme_override_styles/focus = SubResource("StyleBoxFlat_input_focus")
+placeholder_text = "Confirm Password"
+secret = true
+
+[node name="TermsCheckBox" type="CheckBox" parent="AuthContainer/RegisterForm" unique_id=1950001012]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(0.94, 0.97, 1, 1)
+theme_override_font_sizes/font_size = 15
+text = "I agree to the Terms & Conditions"
+
+[node name="RegisterEnterButton" type="Button" parent="AuthContainer/RegisterForm" unique_id=1950001013]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 2
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(0.16, 0.23, 0.3, 1)
+theme_override_colors/font_focus_color = Color(0.16, 0.23, 0.3, 1)
+theme_override_colors/font_hover_color = Color(0.12, 0.18, 0.25, 1)
+theme_override_font_sizes/font_size = 20
+theme_override_styles/normal = SubResource("StyleBoxFlat_enter")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_enter")
+theme_override_styles/hover = SubResource("StyleBoxFlat_enter_hover")
+text = "Enter"
+
+[node name="TabBar" type="PanelContainer" parent="AuthContainer" unique_id=1950001014]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_tab_bar")
+
+[node name="HBox" type="HBoxContainer" parent="AuthContainer/TabBar" unique_id=1950001015]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="LoginTabButton" type="Button" parent="AuthContainer/TabBar/HBox" unique_id=1950001016]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(0.86, 0.91, 0.96, 1)
+theme_override_colors/font_pressed_color = Color(0.16, 0.23, 0.3, 1)
+theme_override_font_sizes/font_size = 18
+theme_override_styles/normal = SubResource("StyleBoxFlat_tab_inactive")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_tab_active")
+theme_override_styles/hover = SubResource("StyleBoxFlat_tab_inactive")
+toggle_mode = true
+button_pressed = true
+text = "Login"
+
+[node name="Divider" type="Label" parent="AuthContainer/TabBar/HBox" unique_id=1950001017]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.7, 0.78, 0.86, 0.6)
+theme_override_font_sizes/font_size = 18
+text = "|"
+
+[node name="RegisterTabButton" type="Button" parent="AuthContainer/TabBar/HBox" unique_id=1950001018]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(0.86, 0.91, 0.96, 1)
+theme_override_colors/font_pressed_color = Color(0.16, 0.23, 0.3, 1)
+theme_override_font_sizes/font_size = 18
+theme_override_styles/normal = SubResource("StyleBoxFlat_tab_inactive")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_tab_active")
+theme_override_styles/hover = SubResource("StyleBoxFlat_tab_inactive")
+toggle_mode = true
+text = "Register"

@@ -1,0 +1,152 @@
+{
+  "schema_version": 1,
+  "universe_id": "intro_world",
+  "display_name": "Intro World",
+  "version": "1.0.0",
+  "description": "Lumora's floating starter overworld island with campfires, puzzle portals, mini-game portals, and a universe travel gate.",
+  "entry_scene": "res://universes/intro_world/scenes/overworld.tscn",
+  "bgm": "",
+
+  "spawn_points": {
+    "entrance": {
+      "scene": "res://universes/intro_world/scenes/overworld.tscn",
+      "position": { "x": 0.0, "y": 0.0 }
+    },
+    "mind_match_return": {
+      "scene": "res://universes/intro_world/scenes/overworld.tscn",
+      "position": { "x": 859.0, "y": -36.0 }
+    }
+  },
+
+  "reflection_sites": [
+    {
+      "id": "intro_campfire_1",
+      "title": "Upper Clearing Campfire",
+      "position": { "x": 411.0, "y": -687.0 },
+      "prompt_text": "Rest at Campfire",
+      "reflection_topic": "What is one small step you feel ready to take today?",
+      "required_flags": [],
+      "sets_flags": {
+        "rested_at_campfire_1": true
+      },
+      "lumi_hint": "Take a moment by the upper campfire whenever you want to pause and reflect."
+    },
+    {
+      "id": "intro_campfire_2",
+      "title": "Central Path Campfire",
+      "position": { "x": 951.0, "y": -301.0 },
+      "prompt_text": "Rest at Campfire",
+      "reflection_topic": "What helped you stay grounded on your journey so far?",
+      "required_flags": [],
+      "sets_flags": {
+        "rested_at_campfire_2": true
+      },
+      "lumi_hint": "This central campfire sits right beside the Mind Match portal."
+    },
+    {
+      "id": "intro_campfire_3",
+      "title": "Eastern Ridge Campfire",
+      "position": { "x": 1596.0, "y": -283.0 },
+      "prompt_text": "Rest at Campfire",
+      "reflection_topic": "What are you curious to explore next in Lumora?",
+      "required_flags": [],
+      "sets_flags": {
+        "rested_at_campfire_3": true
+      },
+      "lumi_hint": "The eastern ridge overlooks the outer islands."
+    }
+  ],
+
+  "puzzle_portals": [
+    {
+      "id": "intro_puzzle_1",
+      "title": "Summit Puzzle Portal",
+      "position": { "x": 816.0, "y": -922.0 },
+      "prompt_text": "Enter Puzzle",
+      "target_scene": "",
+      "spawn_tag": "",
+      "required_flags": [],
+      "sets_flags": {},
+      "lumi_hint": "A puzzle realm will open through this summit portal soon."
+    },
+    {
+      "id": "intro_puzzle_2",
+      "title": "Lower Clearing Puzzle Portal",
+      "position": { "x": 655.0, "y": -204.0 },
+      "prompt_text": "Enter Puzzle",
+      "target_scene": "",
+      "spawn_tag": "",
+      "required_flags": [],
+      "sets_flags": {},
+      "lumi_hint": "This lower puzzle portal is still dormant for now."
+    },
+    {
+      "id": "intro_puzzle_3",
+      "title": "Western Terrace Puzzle Portal",
+      "position": { "x": 255.0, "y": -474.0 },
+      "prompt_text": "Enter Puzzle",
+      "target_scene": "",
+      "spawn_tag": "",
+      "required_flags": [],
+      "sets_flags": {},
+      "lumi_hint": "This western puzzle portal is waiting to be awakened."
+    }
+  ],
+
+  "minigame_portals": [
+    {
+      "id": "intro_minigame_1",
+      "title": "Eastern Mini-Game Portal",
+      "position": { "x": 1404.0, "y": -530.0 },
+      "prompt_text": "Enter Mini-Game",
+      "target_scene": "",
+      "spawn_tag": "",
+      "required_flags": [],
+      "sets_flags": {},
+      "lumi_hint": "Another mini-game portal will connect here soon."
+    },
+    {
+      "id": "mind_match",
+      "title": "Mind Match",
+      "position": { "x": 859.0, "y": -104.0 },
+      "prompt_text": "Play Mind Match",
+      "target_scene": "res://universes/intro_world/mini_games/mind-match/Scenes/mind_memory.tscn",
+      "spawn_tag": "",
+      "required_flags": [],
+      "sets_flags": {
+        "mind_match_completed": true
+      },
+      "lumi_hint": "Flip two cards at a time and match all 10 magical pairs!"
+    },
+    {
+      "id": "intro_minigame_3",
+      "title": "Northern Mini-Game Portal",
+      "position": { "x": 730.0, "y": -569.0 },
+      "prompt_text": "Enter Mini-Game",
+      "target_scene": "",
+      "spawn_tag": "",
+      "required_flags": [],
+      "sets_flags": {},
+      "lumi_hint": "Another mini-game portal will connect here soon."
+    }
+  ],
+
+  "universe_travel_teleports": [
+    {
+      "id": "intro_uni_tele",
+      "title": "Universe Travel Gate",
+      "position": { "x": 1150.0, "y": -1060.0 },
+      "prompt_text": "Enter Universe Portal",
+      "return_spawn_tag": "entrance",
+      "required_flags": [],
+      "allowed_universes": []
+    }
+  ],
+
+  "default_flags": {
+    "rested_at_campfire_1": false,
+    "rested_at_campfire_2": false,
+    "rested_at_campfire_3": false,
+    "mind_match_completed": false
+  }
+}
