@@ -10,7 +10,8 @@ from sqlalchemy.exc import IntegrityError
 from auth.schemas import (
     RegisterRequest,
     LoginRequest,
-    RefreshTokenRequest
+    RefreshTokenRequest,
+    PlayerMeResponse
 )
 from auth.database import get_db
 from auth.models import Player, PlayerIdentity, AuthSession
@@ -356,4 +357,42 @@ def logout_player(
     return {
         "success": True,
         "message": "Logout successful."
+    }
+
+@app.get("/api/v1/auth/me", response_model=PlayerMeResponse)
+def get_my_profile(
+    session: AuthSession = Depends(get_current_session),
+    db: Session = Depends(get_db)
+):
+    player = db.query(Player).filter(
+        Player.player_id == session.player_id
+    ).first()
+
+    if not player:
+        raise HTTPException(
+            status_code=404,
+            detail="Player not found."
+        )
+
+    identity = db.query(PlayerIdentity).filter(
+        PlayerIdentity.player_id == player.player_id,
+        PlayerIdentity.provider == "email"
+    ).first()
+
+    if not identity:
+        raise HTTPException(
+            status_code=404,
+            detail="Player email identity not found."
+        )
+
+    return {
+        "success": True,
+        "player": {
+            "player_id": str(player.player_id),
+            "username": player.username,
+            "email": identity.email,
+            "email_verified": identity.email_verified,
+            "account_status": player.account_status,
+            "created_at": player.created_at
+        }
     }
